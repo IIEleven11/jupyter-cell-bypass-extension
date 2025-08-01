@@ -1,0 +1,105 @@
+{
+  "name": "jupyter-cell-bypass",
+  "displayName": "Jupyter Cell Bypass",
+  "description": "Right-click to bypass/skip Jupyter notebook cells from execution",
+  "version": "1.0.0",
+  "publisher": "IIEleven11",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Notebooks"
+  ],
+  "keywords": [
+    "jupyter",
+    "notebook",
+    "cell",
+    "bypass",
+    "skip",
+    "execution"
+  ],
+  "activationEvents": [
+    "onNotebook:jupyter-notebook"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jupyter-cell-bypass.toggleBypass",
+        "title": "Toggle Cell Bypass",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "jupyter-cell-bypass.bypassCell",
+        "title": "Bypass Cell",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "jupyter-cell-bypass.unbypassCell",
+        "title": "Remove Bypass",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "jupyter-cell-bypass.clearAllBypasses",
+        "title": "Clear All Cell Bypasses"
+      }
+    ],
+    "menus": {
+      "notebook/cell/title": [
+        {
+          "command": "jupyter-cell-bypass.toggleBypass",
+          "when": "notebookType == jupyter-notebook",
+          "group": "inline"
+        }
+      ],
+      "notebook/cell/context": [
+        {
+          "command": "jupyter-cell-bypass.bypassCell",
+          "when": "notebookType == jupyter-notebook && !jupyter-cell-bypass.isBypassed",
+          "group": "execution@1"
+        },
+        {
+          "command": "jupyter-cell-bypass.unbypassCell",
+          "when": "notebookType == jupyter-notebook && jupyter-cell-bypass.isBypassed",
+          "group": "execution@1"
+        }
+      ],
+      "notebook/toolbar": [
+        {
+          "command": "jupyter-cell-bypass.clearAllBypasses",
+          "when": "notebookType == jupyter-notebook",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Jupyter Cell Bypass",
+      "properties": {
+        "jupyter-cell-bypass.showBypassedCellIndicator": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show visual indicator for bypassed cells"
+        },
+        "jupyter-cell-bypass.bypassedCellOpacity": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0.1,
+          "maximum": 1,
+          "description": "Opacity level for bypassed cells (0.1 to 1.0)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^2.32.0",
+    "typescript": "^4.9.4"
+  }
+}
